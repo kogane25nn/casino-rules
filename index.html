@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カジノ ルールブック | Casino Rule Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="casino-table">
+    <!-- コンパクトヘッダー（タイトル・ゲーム切替・操作ボタンを1行に集約） -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="suit-accent" aria-hidden="true">♠♥♦♣</span>
+        <span class="site-title">CASINO RULES</span>
+      </div>
+
+      <nav class="game-nav" id="gameNav" role="tablist" aria-label="ゲーム選択">
+        <!-- script.js により動的生成 -->
+      </nav>
+
+      <div class="toolbar" role="toolbar" aria-label="表示設定">
+        <button type="button" class="tool-btn" id="helperOpenBtn" title="早見ツールを開く">
+          早見ツール
+        </button>
+        <button type="button" class="tool-btn" id="fontSizeBtn" aria-pressed="false" title="文字サイズを切り替え">
+          文字：標準
+        </button>
+        <button type="button" class="tool-btn" id="fullscreenBtn" title="全画面表示を切り替え">
+          全画面
+        </button>
+      </div>
+    </header>
+
+    <!-- 1ページ完結のルール表示エリア -->
+    <main class="main-content" id="gameContent" role="tabpanel" aria-live="polite">
+      <!-- script.js により動的生成 -->
+    </main>
+  </div>
+
+  <!-- 早見ツール用モーダル（本体の1ページ表示を邪魔しない構成） -->
+  <div class="modal" id="helperModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="helperModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="helperModalClose" aria-label="閉じる">×</button>
+      <div id="helperModalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

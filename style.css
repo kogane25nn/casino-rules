@@ -1,0 +1,723 @@
+:root {
+  --felt-bg: #083b22;
+  --felt-dark: #042213;
+  --felt-card: rgba(4, 34, 19, 0.72);
+  --felt-card-strong: rgba(3, 25, 14, 0.92);
+  --gold-main: #d8b454;
+  --gold-light: #f4dc91;
+  --gold-border: rgba(216, 180, 84, 0.55);
+  --cream: #f7f3e8;
+  --cream-muted: #cfd9d1;
+  --red-suit: #d9383a;
+  --black-suit: #1c2228;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 7px;
+  --shadow-gold: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+}
+
+html.large-text {
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  padding: 10px;
+  display: flex;
+  color: var(--cream);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  background-color: var(--felt-dark);
+  background-image:
+    radial-gradient(ellipse at 50% 15%, rgba(22, 118, 69, 0.55) 0%, rgba(7, 56, 32, 0.92) 55%, rgba(3, 26, 15, 1) 100%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 6px);
+  background-attachment: fixed;
+}
+
+/* 画面1ページに収まるカジノテーブルコンテナ */
+.casino-table {
+  width: 100%;
+  max-width: 1320px;
+  min-height: calc(100dvh - 20px);
+  margin: 0 auto;
+  padding: 14px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 2px solid var(--gold-main);
+  border-radius: 18px;
+  background: radial-gradient(circle at top center, rgba(16, 94, 54, 0.45), rgba(4, 34, 19, 0.88));
+  box-shadow: var(--shadow-gold), inset 0 0 0 5px rgba(4, 34, 19, 0.65), inset 0 0 0 6px rgba(216, 180, 84, 0.32);
+}
+
+/* トップバー（ブランド＋タブ＋ツールバーを1行集約） */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(216, 180, 84, 0.32);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.suit-accent {
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+}
+
+.site-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: linear-gradient(180deg, #fff2bf 0%, var(--gold-main) 65%, #b78d2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ゲーム選択タブ */
+.game-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.game-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--gold-border);
+  border-radius: 999px;
+  background: rgba(3, 24, 14, 0.65);
+  color: var(--cream);
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.game-tab:hover {
+  border-color: var(--gold-light);
+  background: rgba(14, 74, 43, 0.7);
+}
+
+.game-tab.is-active {
+  border-color: var(--gold-light);
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-main));
+  color: #132517;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* ツールバー */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-btn {
+  appearance: none;
+  border: 1px solid var(--gold-border);
+  background: rgba(3, 22, 12, 0.65);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.tool-btn:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+  background: rgba(216, 180, 84, 0.15);
+}
+
+.tool-btn[aria-pressed="true"] {
+  background: rgba(216, 180, 84, 0.25);
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+}
+
+/* メインエリア：残り高さを均等に活用して1ページ表示 */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ゲーム見出しリボン */
+.game-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  text-align: center;
+}
+
+.ribbon-title {
+  margin: 0;
+  padding: 5px 34px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.3vw, 1.8rem);
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  background: linear-gradient(180deg, #0d5833 0%, #06341d 100%);
+  border: 2px solid var(--gold-main);
+  border-radius: 6px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.38);
+}
+
+/* 3段グリッド（目的＋カード / 基本の流れ / 基本アクション＋特殊ルール） */
+.rules-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px 14px;
+  align-items: stretch;
+}
+
+.rule-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 18px 14px;
+  border: 1.5px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  background: var(--felt-card);
+  box-shadow: inset 0 1px 0 rgba(244, 220, 145, 0.14);
+}
+
+.panel-ribbon {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 18px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #162819;
+  background: linear-gradient(180deg, #f7e4a3 0%, var(--gold-main) 100%);
+  border-radius: 4px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-7 { grid-column: span 7; }
+.span-12 { grid-column: span 12; }
+
+/* ゲームの目的 */
+.objective-lead {
+  margin: 0 0 6px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.objective-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cream-muted);
+}
+
+/* カードの数え方（ブラックジャック） */
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.value-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(216, 180, 84, 0.24);
+}
+
+.playing-card-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 50px;
+  padding: 2px 7px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background: #fffdf8;
+  color: var(--black-suit);
+  font-weight: 800;
+  font-size: 0.98rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  border: 1px solid #dfd7c4;
+}
+
+.playing-card-badge.is-red {
+  color: var(--red-suit);
+}
+
+.playing-card-badge.is-gold {
+  background: linear-gradient(135deg, #fff5cc, #e4be5c);
+  color: #1c2419;
+  border-color: var(--gold-light);
+}
+
+.value-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--gold-light);
+  margin-bottom: 2px;
+}
+
+.value-desc {
+  font-size: 0.78rem;
+  color: var(--cream-muted);
+  line-height: 1.38;
+}
+
+/* カード強さ帯（ハイアンドロー） */
+.rank-strip-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rank-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.rank-edge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.rank-chip {
+  flex: 1 0 30px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 5px;
+  background: #fffdf8;
+  color: var(--black-suit);
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.rank-chip.is-red {
+  color: var(--red-suit);
+}
+
+.rank-chip small {
+  font-size: 0.62rem;
+  opacity: 0.7;
+  line-height: 1;
+}
+
+.rank-arrow {
+  color: var(--gold-main);
+  font-weight: 700;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.rank-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--cream-muted);
+  text-align: center;
+}
+
+/* ゲームの基本の流れ（1行5ステップ） */
+.flow-list {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.flow-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(216, 180, 84, 0.24);
+}
+
+.flow-step:not(:last-child)::after {
+  content: "➜";
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold-main);
+  font-size: 0.95rem;
+  z-index: 1;
+}
+
+.flow-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.flow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-main));
+  color: #142718;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.flow-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.flow-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #fff;
+}
+
+.flow-sub {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--cream-muted);
+}
+
+/* 2カラム比較（基本アクション / 特殊ルール） */
+.split-items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.rule-item {
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(216, 180, 84, 0.22);
+}
+
+.rule-item-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.rule-item-badge {
+  font-size: 1.05rem;
+}
+
+.rule-item-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.rule-item-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--cream);
+}
+
+.rule-item-example {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--cream-muted);
+}
+
+/* 早見ツールモーダル */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 14, 8, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.modal.is-open {
+  display: flex;
+}
+
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  padding: 24px 24px 22px;
+  border-radius: 16px;
+  border: 2px solid var(--gold-main);
+  background: var(--felt-card-strong);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-border);
+  background: rgba(4, 34, 19, 0.9);
+  color: var(--gold-light);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: var(--gold-main);
+  color: #132517;
+}
+
+.helper-title {
+  margin: 0 36px 6px 0;
+  font-size: 1.08rem;
+  color: var(--gold-light);
+}
+
+.helper-hint {
+  margin: 0 0 14px;
+  font-size: 0.84rem;
+  color: var(--cream-muted);
+}
+
+.card-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pick-card-btn {
+  min-width: 42px;
+  height: 48px;
+  border: 1.5px solid #d7ccb4;
+  border-radius: 7px;
+  background: #fffdf8;
+  color: var(--black-suit);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.pick-card-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-main);
+}
+
+.pick-card-btn.is-selected {
+  background: linear-gradient(180deg, #fff2bf, var(--gold-main));
+  border-color: #fff;
+}
+
+.pick-card-btn.is-action {
+  background: rgba(216, 180, 84, 0.16);
+  color: var(--gold-light);
+  border-color: var(--gold-border);
+  padding: 0 12px;
+  font-size: 0.84rem;
+}
+
+.sim-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(216, 180, 84, 0.28);
+}
+
+.sim-hand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.sim-card-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 44px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: #fffdf8;
+  color: var(--black-suit);
+  font-weight: 800;
+}
+
+.sim-score-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sim-score {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+
+.sim-status {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sim-status.is-win {
+  background: rgba(72, 209, 138, 0.22);
+  color: #7ef5b5;
+  border: 1px solid rgba(72, 209, 138, 0.5);
+}
+
+.sim-status.is-lose {
+  background: rgba(240, 106, 106, 0.22);
+  color: #ff9c9c;
+  border: 1px solid rgba(240, 106, 106, 0.5);
+}
+
+.prob-bars {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.prob-box {
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  text-align: center;
+}
+
+.prob-label {
+  font-size: 0.82rem;
+  color: var(--cream-muted);
+}
+
+.prob-value {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+
+.prob-sub {
+  font-size: 0.78rem;
+  color: var(--cream-muted);
+}
+
+/* タブレット・スマホ向けの折り返し調整 */
+@media (max-width: 960px) {
+  .rules-grid {
+    grid-template-rows: auto;
+  }
+
+  .span-5,
+  .span-6,
+  .span-7 {
+    grid-column: span 12;
+  }
+
+  .value-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flow-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flow-step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 6px;
+  }
+
+  .casino-table {
+    padding: 12px 12px 16px;
+  }
+
+  .split-items,
+  .flow-list,
+  .prob-bars {
+    grid-template-columns: 1fr;
+  }
+}
