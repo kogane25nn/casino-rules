@@ -207,6 +207,27 @@ body {
   align-items: stretch;
 }
 
+.rules-grid.is-full-card-layout {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}
+
+.rule-panel.is-compact-objective {
+  padding: 16px 20px 11px;
+}
+
+.is-compact-objective .objective-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 16px;
+  text-align: center;
+}
+
+.is-compact-objective .objective-lead {
+  margin: 0;
+}
+
 .rule-panel {
   position: relative;
   display: flex;
@@ -373,6 +394,221 @@ body {
   text-align: center;
 }
 
+/* ポーカー役ランキンググリッド（5枚ミニトランプ付き・5列×2行） */
+.poker-hands-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.poker-strength-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 0.78rem;
+}
+
+.strength-edge {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.strength-edge.is-strong {
+  color: var(--gold-light);
+}
+
+.strength-edge.is-weak {
+  color: var(--cream-muted);
+}
+
+.strength-track {
+  flex: 1;
+  min-width: 80px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f7dc7d 0%,
+    #e87c6c 35%,
+    #66b8e8 68%,
+    rgba(207, 217, 209, 0.35) 100%
+  );
+}
+
+.strength-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cream-muted);
+  font-size: 0.74rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.legend-swatch.is-key {
+  background: #fffdf8;
+  border: 1.5px solid var(--gold-light);
+}
+
+.legend-swatch.is-kicker {
+  background: rgba(255, 253, 248, 0.32);
+  border: 1px dashed rgba(255, 255, 255, 0.45);
+}
+
+.poker-hands-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.poker-hand-chip {
+  appearance: none;
+  font-family: inherit;
+  text-align: left;
+  padding: 8px 8px 7px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1.5px solid rgba(216, 180, 84, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.poker-hand-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-light);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.poker-hand-chip.is-tier-royal {
+  background: linear-gradient(180deg, rgba(244, 220, 145, 0.18), rgba(216, 180, 84, 0.06));
+  border-color: rgba(244, 220, 145, 0.72);
+}
+
+.poker-hand-chip.is-tier-strong {
+  background: linear-gradient(180deg, rgba(232, 124, 108, 0.15), rgba(232, 124, 108, 0.04));
+  border-color: rgba(236, 148, 134, 0.52);
+}
+
+.poker-hand-chip.is-tier-mid {
+  background: linear-gradient(180deg, rgba(102, 184, 232, 0.14), rgba(102, 184, 232, 0.03));
+  border-color: rgba(122, 194, 238, 0.44);
+}
+
+.poker-hand-chip.is-tier-basic {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(207, 217, 209, 0.26);
+}
+
+.poker-hand-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.poker-hand-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-main));
+  color: #142718;
+  font-weight: 800;
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
+.is-tier-strong .poker-hand-rank {
+  background: linear-gradient(180deg, #ffb6ab, #e06a5c);
+  color: #280d0a;
+}
+
+.is-tier-mid .poker-hand-rank {
+  background: linear-gradient(180deg, #a6dcff, #57a9de);
+  color: #0b2233;
+}
+
+.is-tier-basic .poker-hand-rank {
+  background: rgba(207, 217, 209, 0.25);
+  color: var(--cream);
+}
+
+.poker-hand-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.is-tier-royal .poker-hand-name {
+  color: var(--gold-light);
+}
+
+.poker-mini-hand {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.mini-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 1px;
+  border-radius: 4px;
+  background: #fffdf8;
+  color: var(--black-suit);
+  font-weight: 800;
+  line-height: 1.05;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid #e6dec9;
+}
+
+.mini-card.is-red {
+  color: var(--red-suit);
+}
+
+.mini-card.is-key {
+  border-color: var(--gold-light);
+}
+
+.mini-card.is-kicker {
+  opacity: 0.38;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.mini-card-rank {
+  font-size: 0.76rem;
+}
+
+.mini-card-suit {
+  font-size: 0.72rem;
+}
+
+.poker-hand-desc {
+  font-size: 0.72rem;
+  color: var(--cream-muted);
+  line-height: 1.28;
+}
+
 /* ゲームの基本の流れ（1行5ステップ） */
 .flow-list {
   list-style: none;
@@ -443,11 +679,15 @@ body {
   color: var(--cream-muted);
 }
 
-/* 2カラム比較（基本アクション / 特殊ルール） */
+/* 2〜3カラム比較（基本アクション / 特殊ルール） */
 .split-items {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
+}
+
+.split-items.is-three {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .rule-item {
@@ -508,6 +748,8 @@ body {
   position: relative;
   width: 100%;
   max-width: 720px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
   padding: 24px 24px 22px;
   border-radius: 16px;
   border: 2px solid var(--gold-main);
@@ -572,6 +814,12 @@ body {
 .pick-card-btn:hover {
   transform: translateY(-2px);
   border-color: var(--gold-main);
+}
+
+.pick-card-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .pick-card-btn.is-selected {
@@ -681,9 +929,243 @@ body {
   color: var(--cream-muted);
 }
 
+/* バカラ：点数・3枚目チェッカー */
+.bac-hands {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bac-hand-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.32);
+  border: 1.5px solid rgba(216, 180, 84, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bac-hand-box.is-active-target {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 2px rgba(244, 220, 145, 0.22);
+}
+
+.bac-hand-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bac-side-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.is-player-box .bac-side-label {
+  color: #82caff;
+}
+
+.is-banker-box .bac-side-label {
+  color: #ff9c9c;
+}
+
+.bac-hand-score {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+
+.bac-card-pt {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #5b6670;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.bac-hand-box .sim-card-chip {
+  flex-direction: column;
+  height: 48px;
+}
+
+.bac-hand-status {
+  font-size: 0.78rem;
+  color: var(--cream-muted);
+}
+
+.bac-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(216, 180, 84, 0.24);
+}
+
+.bac-message {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--cream);
+}
+
+.sim-status.is-player {
+  background: rgba(90, 180, 255, 0.22);
+  color: #9dd4ff;
+  border: 1px solid rgba(90, 180, 255, 0.55);
+}
+
+.sim-status.is-banker {
+  background: rgba(240, 106, 106, 0.22);
+  color: #ffadad;
+  border: 1px solid rgba(240, 106, 106, 0.55);
+}
+
+.sim-status.is-tie {
+  background: rgba(72, 209, 138, 0.22);
+  color: #7ef5b5;
+  border: 1px solid rgba(72, 209, 138, 0.5);
+}
+
+.bac-tableau {
+  margin-top: 12px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(216, 180, 84, 0.25);
+  padding: 8px 12px;
+}
+
+.bac-tableau summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.bac-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.8rem;
+}
+
+.bac-table th,
+.bac-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid rgba(216, 180, 84, 0.18);
+  text-align: left;
+}
+
+.bac-table th {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.bac-table-note {
+  margin: 6px 0 0;
+  font-size: 0.76rem;
+  color: var(--cream-muted);
+}
+
+/* ポーカー：役判定チェッカー */
+.suit-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.suit-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-border);
+  background: rgba(3, 22, 12, 0.75);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.suit-btn.is-red {
+  color: #ff8e8e;
+}
+
+.suit-btn.is-selected {
+  background: linear-gradient(180deg, #fff2bf, var(--gold-main));
+  border-color: #fff;
+  color: #152618;
+}
+
+.suit-btn.is-red.is-selected {
+  color: #a91b1d;
+}
+
+.pick-card-btn.is-red-card,
+.sim-card-chip.is-red-card {
+  color: var(--red-suit);
+}
+
+.poker-sim-box {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.poker-card-chip {
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.poker-card-chip:hover {
+  transform: translateY(-2px);
+}
+
+.poker-card-chip.is-best {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 2px rgba(244, 220, 145, 0.35), 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.poker-result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.poker-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.poker-verdict-detail {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
 /* タブレット・スマホ向けの折り返し調整 */
+@media (max-width: 1100px) {
+  .poker-hands-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 960px) {
-  .rules-grid {
+  .rules-grid,
+  .rules-grid.is-full-card-layout {
     grid-template-rows: auto;
   }
 
@@ -716,8 +1198,11 @@ body {
   }
 
   .split-items,
+  .split-items.is-three,
   .flow-list,
-  .prob-bars {
+  .prob-bars,
+  .bac-hands,
+  .poker-hands-grid {
     grid-template-columns: 1fr;
   }
 }
